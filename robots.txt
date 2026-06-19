@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thaxi-zj.github.io/leyupanel-com/sitemap.xml

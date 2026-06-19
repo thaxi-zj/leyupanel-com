@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>leyu · 信息整合与主题索引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f6f3ef;
+      color: #2c2b28;
+      line-height: 1.6;
+      padding: 1.5rem;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fcfaf6;
+      border-radius: 2.5rem 2.5rem 1.5rem 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      padding: 2.5rem 2rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 450;
+      letter-spacing: -0.01em;
+      color: #1f1e1a;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+      border-left: 5px solid #b7a58a;
+      padding-left: 1.2rem;
+    }
+
+    .subhead {
+      margin: 0.5rem 0 2rem 1.7rem;
+      color: #5f5b54;
+      font-size: 1rem;
+      border-bottom: 1px solid #e5dfd7;
+      padding-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin: 2.2rem 0 1rem 0;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px dashed #d5cec2;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .section-title::before {
+      content: "◈";
+      color: #b7a58a;
+      font-size: 1rem;
+      margin-right: 0.3rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .card-item {
+      background: #f4f0ea;
+      padding: 1.2rem 1.4rem;
+      border-radius: 1.2rem;
+      border: 1px solid #e2dbd1;
+      transition: box-shadow 0.2s;
+    }
+
+    .card-item:hover {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-item h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #383430;
+    }
+
+    .card-item p {
+      font-size: 0.92rem;
+      color: #4f4b43;
+    }
+
+    .insight-block {
+      background: #efeae2;
+      border-left: 6px solid #b7a58a;
+      padding: 1.2rem 1.5rem;
+      border-radius: 0.8rem 1.8rem 1.8rem 0.8rem;
+      margin: 1.8rem 0;
+      font-size: 0.95rem;
+    }
+
+    .insight-block strong {
+      color: #2d2a24;
+    }
+
+    .note-block {
+      background: #f9f6f0;
+      border: 1px solid #dad2c6;
+      border-radius: 1.2rem;
+      padding: 1.1rem 1.4rem;
+      margin: 1rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .note-block::before {
+      content: "ⓘ";
+      font-size: 1.2rem;
+      color: #8f826d;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .faq-mini {
+      margin: 2.2rem 0 1rem;
+      border-top: 1px solid #dfd8cd;
+      padding-top: 1.5rem;
+    }
+
+    .faq-item {
+      margin-bottom: 0.8rem;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #2d2a24;
+      margin-bottom: 0.1rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .faq-q::before {
+      content: "?";
+      font-weight: 400;
+      color: #b7a58a;
+    }
+
+    .faq-a {
+      margin-left: 1.2rem;
+      color: #4b473f;
+      font-size: 0.92rem;
+    }
+
+    .link-sentence {
+      background: #f1ece4;
+      padding: 1.2rem 1.6rem;
+      border-radius: 2rem;
+      display: inline-block;
+      margin: 1.8rem 0 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #e1d9cd;
+    }
+
+    a {
+      color: #7b6b53;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.15s;
+    }
+
+    a:hover {
+      color: #403a30;
+      text-decoration-thickness: 2px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e1d9cd;
+      margin: 1.8rem 0;
+    }
+
+    .footer-note {
+      color: #6b655b;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 1.5rem 1rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        padding-left: 0.8rem;
+      }
+
+      .subhead {
+        margin-left: 0.8rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .insight-block, .note-block {
+        padding: 1rem 1.2rem;
+      }
+
+      .link-sentence {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.93rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <h1>主题索引 · leyu</h1>
+  <div class="subhead">围绕信息整理与内容聚合的简要知识入口</div>
+
+  <p style="margin-bottom: 1.2rem; font-size: 0.98rem; color: #3c3932;">
+    当讨论某个关键词背后的主题时，常常会触及一系列相关的概念、工具与参考资源。下面以 <strong>leyu</strong> 作为切入点，梳理几个常见的了解与使用方向，方便快速定位感兴趣的内容。
+  </p>
+
+  <!-- 目录感卡片区 -->
+  <div class="section-title">内容索引</div>
+  <div class="card-grid">
+    <div class="card-item">
+      <h3>背景与含义</h3>
+      <p>关键词所指向的特定领域或平台，常与信息获取、分类整理或轻量工具相关联。</p>
+    </div>
+    <div class="card-item">
+      <h3>常见功能模块</h3>
+      <p>涵盖检索、内容浏览、资源归档等基础能力，结构偏向知识库式组织。</p>
+    </div>
+    <div class="card-item">
+      <h3>使用场景示例</h3>
+      <p>个人学习整理、轻量笔记回溯、兴趣话题归档等日常信息管理情境。</p>
+    </div>
+    <div class="card-item">
+      <h3>相关参考</h3>
+      <p>部分用户也会结合其他资料或索引页面来丰富自己的知识获取习惯。</p>
+    </div>
+  </div>
+
+  <!-- 说明区 / 引用块 -->
+  <div class="insight-block">
+    <strong>说明</strong>：这里的条目并非完整文档，而是提供一个观察角度。你可以将 <strong>leyu</strong> 理解为某个持续更新的内容集合，它可能包含说明、链接与分类指引，但并非所有信息都是静态的。
+  </div>
+
+  <!-- 提示区 -->
+  <div class="note-block">
+    <div>
+      <strong>提示</strong>：如果你希望直接了解该关键词相关的具体内容，可以尝试从主站内索引或分类标签入手。信息通常以主题为单位组织，便于按兴趣筛选。
+    </div>
+  </div>
+
+  <!-- 相关信息区：精简 FAQ 摘要 -->
+  <div class="faq-mini">
+    <div class="section-title">常见问题摘要</div>
+
+    <div class="faq-item">
+      <div class="faq-q">是否需要注册才能浏览大部分内容？</div>
+      <div class="faq-a">多数说明性页面与知识条目无需注册即可访问，部分个性化功能可能涉及账户选择。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">内容更新频率如何？</div>
+      <div class="faq-a">根据主题不同有所差异，通常与信息源的维护节奏一致，没有固定周期。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">能否通过关键词直接定位到具体条目？</div>
+      <div class="faq-a">站内一般提供搜索功能，同时也支持按分类或标签浏览，具体取决于当前页面的结构设计。</div>
+    </div>
+  </div>
+
+  <!-- 更多说明与链接 -->
+  <hr>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem;">
+    <span style="color: #5b554b; font-size: 0.95rem;">需要进一步了解主题内容，可参考</span>
+    <div class="link-sentence">
+      更多信息可以查阅 <a href="https://leyupanel.com">leyu</a> 中的相关索引与说明。
+    </div>
+  </div>
+
+  <!-- 结尾部分 -->
+  <div class="footer-note">
+    本页仅作知识梳理与参考，内容基于公开信息整理，具体以实际页面为准。
+  </div>
+
+</div>
+</body>
+</html>
